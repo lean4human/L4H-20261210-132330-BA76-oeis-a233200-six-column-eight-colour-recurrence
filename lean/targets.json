@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-132330-BA76-oeis-a233200-six-column-eight-colour-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times6$ arrays with entries in $\\{0,\\ldots,7\\}$ satisfying all of the following conditions.\n\n- The top-left entry is $0$.\n- Horizontally or vertically adjacent entries, and entries in cells $(i,j+1)$ and $(i+1,j)$ whenever both are in the array, are distinct and have sum different from $7$.\n- In row-major order, every occurrence of $2,3,4,5,6$ has a strictly earlier $1$, every occurrence of $3,4,5$ has a strictly earlier $2$, and every occurrence of $4$ has a strictly earlier $3$.\n\nProve the empirical recurrence in OEIS A233200. For every integer $n\\ge24$, the following identity holds in $\\mathbb{Z}$.\n\n$$\na(n)=\\sum_{j=1}^{22}c_j\\,a(n-j).\n$$\n\nThe signed coefficients, indexed by lag, are given below.\n\n$$\n\\begin{aligned}\nc_{1}&=2624 \\\\\nc_{2}&=-2916352 \\\\\nc_{3}&=2023751680 \\\\\nc_{4}&=-1022873305088 \\\\\nc_{5}&=396210733056000 \\\\\nc_{6}&=-117075448369774592 \\\\\nc_{7}&=24978582014512857088 \\\\\nc_{8}&=-3235719238675389743104 \\\\\nc_{9}&=32228191279027496943616 \\\\\nc_{10}&=79127659192314522138312704 \\\\\nc_{11}&=-14330945495506960134011092992 \\\\\nc_{12}&=573127552562903399144703918080 \\\\\nc_{13}&=175763191005253023447780744495104 \\\\\nc_{14}&=-41436012082310191504073111849926656 \\\\\nc_{15}&=7185129802334419767282615543889133568 \\\\\nc_{16}&=-1237277610717122610430160500786185895936 \\\\\nc_{17}&=170446905899499762382455179339748584980480 \\\\\nc_{18}&=-17499361001276181422067502561786112042336256 \\\\\nc_{19}&=1430383734999503249937564429831586312219525120 \\\\\nc_{20}&=-95447189449711067045772874206934987245596180480 \\\\\nc_{21}&=4407340875076004112707987073660040981149921574912 \\\\\nc_{22}&=-93536104789177786765035829293842113257979682750464\n\\end{aligned}\n$$",
+          "title": "The 22-term recurrence conjecture for OEIS A233200",
+          "value": "The recurrence determines the later counts from the values at heights 2 through 23 without enumerating the arrays at each new height."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $n\\times6$ 数组的个数，数组元素取自 $\\{0,\\ldots,7\\}$。\n\n- 左上角的元素为 $0$。\n- 水平或竖直相邻的元素，以及反对角线方向上格点 $(i,j+1)$ 与 $(i+1,j)$ 的元素（两格均在数组内时），都必须互不相等且和不为 $7$。\n- 按逐行从左到右的顺序，每次出现 $2,3,4,5,6$ 中任一颜色时，该格之前都须出现 $1$。每次出现 $3,4,5$ 中任一颜色时，该格之前都须出现 $2$。每次出现 $4$ 时，该格之前都须出现 $3$。\n\n证明 OEIS A233200 的经验递推式。对每个整数 $n\\ge24$，下式在 $\\mathbb{Z}$ 中成立。\n\n$$\na(n)=\\sum_{j=1}^{22}c_j\\,a(n-j).\n$$\n\n带符号的系数按滞后项的下标列于下方。\n\n$$\n\\begin{aligned}\nc_{1}&=2624 \\\\\nc_{2}&=-2916352 \\\\\nc_{3}&=2023751680 \\\\\nc_{4}&=-1022873305088 \\\\\nc_{5}&=396210733056000 \\\\\nc_{6}&=-117075448369774592 \\\\\nc_{7}&=24978582014512857088 \\\\\nc_{8}&=-3235719238675389743104 \\\\\nc_{9}&=32228191279027496943616 \\\\\nc_{10}&=79127659192314522138312704 \\\\\nc_{11}&=-14330945495506960134011092992 \\\\\nc_{12}&=573127552562903399144703918080 \\\\\nc_{13}&=175763191005253023447780744495104 \\\\\nc_{14}&=-41436012082310191504073111849926656 \\\\\nc_{15}&=7185129802334419767282615543889133568 \\\\\nc_{16}&=-1237277610717122610430160500786185895936 \\\\\nc_{17}&=170446905899499762382455179339748584980480 \\\\\nc_{18}&=-17499361001276181422067502561786112042336256 \\\\\nc_{19}&=1430383734999503249937564429831586312219525120 \\\\\nc_{20}&=-95447189449711067045772874206934987245596180480 \\\\\nc_{21}&=4407340875076004112707987073660040981149921574912 \\\\\nc_{22}&=-93536104789177786765035829293842113257979682750464\n\\end{aligned}\n$$",
+          "title": "OEIS A233200 的六列八色数组 22 项递推猜想",
+          "value": "该递推式由高度 2 至 23 的计数确定以后的各项，无须逐一枚举新高度的数组。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A233200, FORMULA (%F), the sole line beginning “Empirical: a(n) = 2624*a(n-1)” and specifying n > 23. The sequence name and OFFSET (%O) 1,1 define a(n).",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry credits R. H. Hardin and dates the entry to 5 December 2013. The FORMULA line is labelled empirical and has no individual byline or date. TrureTuring’s fixed declaration D5.S3.Combinatorics.TraceAvoidingArrays.ComplementaryPairs.HardinA233200Recurrence.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the full signed recurrence for the stated literal count and threshold.",
+        "revision": "26bb20db308724b6f813690bd3987e9bfe757836",
+        "sha256": "f4dd561b2db9d3e3ead8abe8f828e7e05c8809207764b135807ea3d8f1a20c4e"
+      },
+      "state": "preparing",
+      "target_digest": "c8e86074d80e7531495e0b38f209a09628a84449a02bf86375864d78274f1c1e"
+    }
+  }
 }
