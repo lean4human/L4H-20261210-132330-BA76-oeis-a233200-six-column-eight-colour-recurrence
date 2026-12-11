@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Height one is included in the count. At that height there is a top-left cell and the consecutive-row tests have no instances.",
+      "clause": "positive-height-array-count",
+      "conclusion": "Taking the cardinality of the filtered universe assigns one contribution to each indexed filling satisfying Legal.",
+      "definitions": "An indexed array is a function from Fin h.val × Fin 6 to Fin 8. Its membership in the finite set is decided by Legal.",
+      "dependencies": "This definition uses finite function types, Finset.univ, filter and card from Mathlib and the target-local Legal predicate.",
+      "hypotheses": "Positive height comes from the type ℕ+. Membership requires all array conditions in Legal, including the zero anchor.",
+      "nonvacuity": "The OEIS example supplies legal height-two fillings. At every positive height, residues of 2i+j modulo 3 also give one legal filling.",
+      "quantifiers": "The count is defined at every positive integer height. The six columns and eight available colours are fixed.",
+      "scope_and_credit": "The sequence name and OFFSET 1,1 in A233200 define the literal counts. The separately labelled FORMULA concerns their recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both indices exist at height one. The type used by the count supplies the row even at that smallest permitted height.",
+      "clause": "top-left-zero",
+      "conclusion": "The existential over Fin h with i.val equal to zero enforces the source anchor at the unique top-left position.",
+      "definitions": "The first row has i.val equal to zero, and the first column is the canonical zero element of Fin 6.",
+      "dependencies": "The anchor is the first conjunct of Legal and uses the local finite row and column types and equality.",
+      "hypotheses": "The positive-height count ensures existence of a row with index zero. The entry in column zero is required to equal colour zero.",
+      "nonvacuity": "The OEIS height-two examples start with zero. The residue filling given in the count audit also starts with zero.",
+      "quantifiers": "Every array included in the count must meet the top-left condition. The witness i denotes its uniquely determined first row.",
+      "scope_and_credit": "The zero anchor is explicit in the OEIS sequence name and appears unchanged in the frozen definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The horizontal pairs run from columns zero and one through columns four and five. There is no wraparound pair.",
+      "clause": "horizontal-bonds",
+      "conclusion": "Distinctness excludes the same colour. The sum test on natural values is equivalent to excluding the complementary colour 7 minus x.",
+      "definitions": "For j in Fin 5, castSucc and succ are respectively positions j and j+1 in Fin 6. The endpoints lie in the same row.",
+      "dependencies": "Legal calls rowLegal in every row. The comparison of endpoint values is over naturals and uses no modular colour addition.",
+      "hypotheses": "Every horizontal pair is in bounds and must satisfy both endpoint inequality and the sum prohibition.",
+      "nonvacuity": "A row consisting of successive residues 0, 1 and 2 meets this pair condition, with distinct endpoints and sums at most four.",
+      "quantifiers": "The Legal predicate applies rowLegal to every row, and rowLegal quantifies over all five successive column pairs.",
+      "scope_and_credit": "Horizontal adjacency and the prohibition on a colour and its complement are part of the OEIS sequence definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last row has no successor. The antidiagonal tests include precisely the five pairs whose two column indices are in bounds.",
+      "clause": "vertical-and-antidiagonal-bonds",
+      "conclusion": "The vertical pair and the upper-right to lower-left pair each have different colours whose ordinary sum is different from seven.",
+      "definitions": "The first test pairs column j in both rows. The second pairs column j+1 in the upper row with j in the lower row.",
+      "dependencies": "Legal provides the two rows using the in-bounds proof. The bonds predicate uses Fin indices and natural colour values.",
+      "hypotheses": "The guard i.val + 1 < h restricts the tests to consecutive rows present in the array. Both endpoints exist by their Fin types.",
+      "nonvacuity": "In the residue pattern 2i+j modulo 3, vertical endpoints differ by two modulo 3 and the antidiagonal endpoints differ by one.",
+      "quantifiers": "Legal calls bonds for each row i with i+1 below the height. The two bond tests range over six and five column indices.",
+      "scope_and_credit": "The OEIS sequence name requires vertical and antidiagonal adjacency. The explicit coordinates in the frozen manuscript agree with those directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The earliest cell has no earlier index. For an absent trigger colour, the corresponding implications impose no witness requirement.",
+      "clause": "strict-row-major-precedence",
+      "conclusion": "Each triggered implication supplies a cell of the specified colour with smaller rho, permitting earlier cells in the same or a previous row.",
+      "definitions": "The local index rho is 6 times the row index plus the column index. Strict inequality of rho gives strict row-major precedence.",
+      "dependencies": "The strict comparison uses the target-local rho on the finite cell domain. The earlier-colour tests are the final conjunct of Legal.",
+      "hypotheses": "Colours 2 through 6 trigger an earlier 1. Colours 3 through 5 also trigger an earlier 2. Colour 4 further triggers an earlier 3.",
+      "nonvacuity": "The residue array uses 0, 1 and 2. The first 1 occurs in position one, the first 2 in position two, and later occurrences of 2 follow that first 1.",
+      "quantifiers": "For every cell, each of the three colour-triggered implications has its own existential witness in the array.",
+      "scope_and_credit": "The first-use conditions come from the OEIS sequence name. The frozen statement spells out their per-occurrence meaning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Column five is followed by column zero of the next row whenever it exists. A one-row array uses only its horizontal ordering.",
+      "clause": "literal-filling-and-traversal",
+      "conclusion": "Cardinality counts indexed fillings directly, and the rho comparison gives the top-to-bottom, left-to-right traversal in the assumptions.",
+      "definitions": "The expression 6i+j orders cells by increasing column within each row, then by increasing row across row boundaries.",
+      "dependencies": "The reading is implemented by rho, the implications in Legal and the filtered universe used by a.",
+      "hypotheses": "Legal imposes precedence only when a listed colour occurs. The hypothesis list places no surjectivity constraint on the array.",
+      "nonvacuity": "OEIS gives height-two legal examples with some colours absent. The residue filling witnesses the assumption at every positive height.",
+      "quantifiers": "Each indexed filling contributes once to the count when legal. Every comparison of earlier positions uses the same ordering of all cells.",
+      "scope_and_credit": "The sequence name gives the row-major convention, and the archived Problem text explicitly permits unused colours and literal fillings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height 24 the summands use heights 23 down to 2. For any allowed n all subtractions give positive heights.",
+      "clause": "signed-recurrence-for-all-n-from-24",
+      "conclusion": "The target states the positive direction, asserting equality of a(n) with the full signed sum over the twenty-two positive lags.",
+      "definitions": "The count at height n and each lagged count are cast to ℤ, where the signed coefficients multiply the lagged counts.",
+      "dependencies": "The expression uses the local count and coefficient vector with Mathlib integer casts and finite sums. The local omega proof supplies positive lagged heights.",
+      "hypotheses": "The sole threshold is 24 ≤ n.val. Positive height is implicit on the entire source range and already available in the count.",
+      "nonvacuity": "Height 24 satisfies the threshold, and the summation has twenty-two well-defined terms at every height within the range.",
+      "quantifiers": "The target quantifies over every positive integer n, then takes a proof of 24 ≤ n.val. This is the integer range n > 23.",
+      "scope_and_credit": "The OEIS FORMULA presents this identity as empirical. The pinned TrureTuring result independently gives the exact recurrence on the full stated range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is coefficient 2624 at lag one. Index 21 carries the displayed negative coefficient at lag twenty-two.",
+      "clause": "all-signed-lag-coefficients",
+      "conclusion": "Each of the twenty-two signed literals agrees with the OEIS coefficient of a(n−j), including its sign and decimal digits.",
+      "definitions": "The vector uses zero-based indices and the target passes j.val + 1 as the lag. The entry at each index is an integer.",
+      "dependencies": "The vector and sum are local to the frozen Target.lean. The fixed upstream vector corroborates the correspondence of the signed literals.",
+      "hypotheses": "In the identity the same coefficient vector is used at every n ≥ 24. Its values are fixed by the sole empirical FORMULA line.",
+      "nonvacuity": "The finite sum has twenty-two lag positions and the coefficient at the last position is nonzero.",
+      "quantifiers": "The displayed table assigns one integer coefficient to each lag from one through twenty-two, matching every element of Fin 22.",
+      "scope_and_credit": "The table transcribes the coefficients of OEIS A233200. The archive raises minimal recurrence order as a separate follow-up question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4912b934d9fc1f6d554a722a4cda8faef8c4377a60c400642d6a4ed95165ea52",
+  "repository": "lean4human/L4H-20261210-132330-BA76-oeis-a233200-six-column-eight-colour-recurrence",
+  "reviewer_operation": "site-review-DesWRitG1rnyEez9UqxDQ-xvh3NmbH4EMZm0JOGG_ek",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript accounts for the sequence name, the first component of OFFSET 1,1, and the complete empirical FORMULA in OEIS A233200. The eight matched clauses cover the positive height, all array entries and bonds, every conditional precedence rule, row-major traversal, literal counting, the universally quantified threshold and integer equality, and each signed coefficient. The OEIS COMMENTS and CROSSREFS identify the sequence as column six of A233202. The independent minimum-order question occurs in the TrureTuring archive’s Triage and has its own scope.",
+  "source_digest": "f4dd561b2db9d3e3ead8abe8f828e7e05c8809207764b135807ea3d8f1a20c4e",
+  "target_id": "proposition"
+}

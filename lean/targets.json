@@ -24,6 +24,30 @@
           "value": "该递推式由高度 2 至 23 的计数确定以后的各项，无须逐一枚举新高度的数组。"
         }
       },
+      "review": {
+        "boundary_cases": "Height one is in the count domain. At height 24 the lagged heights run from 23 down to 2. Row and column bounds exclude bonds crossing the array boundary.",
+        "correspondence": {
+          "conclusion": "After conversion to integers, the count at n equals the sum of the twenty-two specified signed coefficients times their lagged counts.",
+          "correspondence": "The frozen array predicate realizes the sequence name and the integer recurrence uses lag j.val+1 for Fin 22. Each printed coefficient matches that vector position.",
+          "definitions": "The frozen count filters all indexed fillings of Fin h.val × Fin 6 by Legal and counts them. The function rho supplies the row-major order.",
+          "hypotheses": "Each array must have a zero top-left cell, satisfy the three in-bounds bond tests, and meet the three conditional earlier-colour requirements. The recurrence applies at n ≥ 24.",
+          "reviewer": "site-review-DesWRitG1rnyEez9UqxDQ-xvh3NmbH4EMZm0JOGG_ek",
+          "scope": "The target is the single width-six identity in A233200. The archive’s minimal-order question and the rectangular table A233202 have separate coordinates.",
+          "source_statement": "OEIS A233200 sequence name and OFFSET 1,1 define the counts. The sole empirical FORMULA line gives the signed identity for n > 23."
+        },
+        "dependencies": "The frozen target uses Mathlib and its own definitions. The separate proof candidate cites the TrureTuring theorem pinned to commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "domains": "Heights for the count are positive integers. Columns are indexed by Fin 6 and colours by Fin 8. The count has natural values and the identity is in ℤ.",
+        "evidence": {
+          "audit_sha256": "eae12e395c9dc867b6710b2d989f52fc5411cb32c1100d82207338b27c5b2fbd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4912b934d9fc1f6d554a722a4cda8faef8c4377a60c400642d6a4ed95165ea52"
+        },
+        "nonvacuity": "The OEIS entry illustrates legal arrays at height two. At every positive height the residue filling A(i,j)=(2i+j) mod 3 is legal. The recurrence threshold admits 24 and every larger height.",
+        "preparer": "site-publication-26bb20db308724b6f813690bd3987e9bfe757836",
+        "reviewer": "site-review-DesWRitG1rnyEez9UqxDQ-xvh3NmbH4EMZm0JOGG_ek",
+        "source_sha256": "f4dd561b2db9d3e3ead8abe8f828e7e05c8809207764b135807ea3d8f1a20c4e",
+        "target_digest": "c8e86074d80e7531495e0b38f209a09628a84449a02bf86375864d78274f1c1e"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "26bb20db308724b6f813690bd3987e9bfe757836",
         "sha256": "f4dd561b2db9d3e3ead8abe8f828e7e05c8809207764b135807ea3d8f1a20c4e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c8e86074d80e7531495e0b38f209a09628a84449a02bf86375864d78274f1c1e"
     }
   }
